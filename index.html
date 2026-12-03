@@ -116,7 +116,7 @@ tr.rowbtn{cursor:pointer} tr.rowbtn:hover{background:var(--accent-wash)}
 .field.bad textarea,.field.bad select{border-color:var(--bad)}
 select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
 .cond{border-left:3px solid var(--accent);padding-left:14px;margin:0 0 16px}
-canvas#pad{width:100%;height:120px;background:var(--bg);border:1px dashed var(--muted);border-radius:8px;touch-action:none;display:block}
+canvas#pad{width:100%;height:120px;background:#fff;border:1px dashed var(--muted);border-radius:8px;touch-action:none;display:block}
 .padtools{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .submitbar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -433,7 +433,7 @@ F.addEventListener("change", function (ev) { clearErr(ev.target); refresh(); sav
 
 /* ----- signature pad (optional) ----- */
 var pad = $("#pad"), ctx = pad.getContext("2d"), drawing = false;
-function sizePad() { var r = pad.getBoundingClientRect(), s = window.devicePixelRatio || 1; pad.width = Math.round(r.width * s); pad.height = Math.round(r.height * s); ctx.setTransform(s, 0, 0, s, 0, 0); ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = getComputedStyle(document.body).color; drew = false; }
+function sizePad() { var r = pad.getBoundingClientRect(), s = window.devicePixelRatio || 1; pad.width = Math.round(r.width * s); pad.height = Math.round(r.height * s); ctx.setTransform(s, 0, 0, s, 0, 0); ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0a2472"; drew = false; }
 function pt(e) { var r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
 pad.addEventListener("pointerdown", function (e) { drawing = true; pad.setPointerCapture(e.pointerId); var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); drew = true; e.preventDefault(); });
 pad.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); });
@@ -545,8 +545,8 @@ async function makePDF(r, sig) {
   y += 14; if (y + 300 > H - M - 40) newPage(); text("Confirmed and agreed", 32, { bold: true, after: 6 });
   AGREED.forEach(function (t, i) { text((i + 1) + ".  " + t, 25, { x: M, after: 8 }); });
   y += 10; if (y + 330 > H - M - 40) newPage(); text("Signature", 32, { bold: true, after: 6 });
-  text(r.sname + "  (typed)", 38, { style: "italic", after: 6 });
-  if (sigImg) { var sw = 360, sh = Math.round(sigImg.height * sw / sigImg.width); if (y + sh + 120 > H - M - 40) newPage(); c.fillStyle = "#fff"; c.drawImage(sigImg, M, y, sw, sh); c.strokeStyle = "#777"; c.beginPath(); c.moveTo(M, y + sh + 4); c.lineTo(M + sw, y + sh + 4); c.stroke(); y += sh + 20; }
+  text(r.sname + "  (typed)", 38, { style: "italic", color: "#0a2472", after: 6 });
+  if (sigImg) { var sw = 460, sh = Math.round(sigImg.height * sw / sigImg.width); if (y + sh + 120 > H - M - 40) newPage(); c.fillStyle = "#fff"; c.drawImage(sigImg, M, y, sw, sh); c.strokeStyle = "#777"; c.beginPath(); c.moveTo(M, y + sh + 4); c.lineTo(M + sw, y + sh + 4); c.stroke(); y += sh + 20; }
   y += 16; if (y + 420 > H - M - 40) newPage();
   c.strokeStyle = "#444"; c.lineWidth = 2; var bx = M, bw = W - 2 * M, bh = 360; c.strokeRect(bx, y, bw, bh);
   c.font = "bold 26px " + FONT; c.fillStyle = "#111"; c.fillText("FOR FSA USE ONLY", bx + 20, y + 40);
