@@ -432,11 +432,19 @@ F.addEventListener("input", function (ev) { clearErr(ev.target); refresh(); save
 F.addEventListener("change", function (ev) { clearErr(ev.target); refresh(); save(); });
 
 /* ----- signature pad (optional) ----- */
-var pad = $("#pad"), ctx = pad.getContext("2d"), drawing = false;
-function sizePad() { var r = pad.getBoundingClientRect(), s = window.devicePixelRatio || 1; pad.width = Math.round(r.width * s); pad.height = Math.round(r.height * s); ctx.setTransform(s, 0, 0, s, 0, 0); ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0a2472"; drew = false; }
+var pad = $("#pad"), ctx = pad.getContext("2d"), drawing = false, strokes = [];
+function sizePad() { var r = pad.getBoundingClientRect(), s = window.devicePixelRatio || 1; pad.width = Math.round(r.width * s); pad.height = Math.round(r.height * s); ctx.setTransform(s, 0, 0, s, 0, 0); ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0a2472"; drew = false; strokes = []; }
 function pt(e) { var r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-pad.addEventListener("pointerdown", function (e) { drawing = true; pad.setPointerCapture(e.pointerId); var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); drew = true; e.preventDefault(); });
-pad.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); });
+pad.addEventListener("pointerdown", function (e) { drawing = true; pad.setPointerCapture(e.pointerId); var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); drew = true; strokes.push([p]); e.preventDefault(); });
+pad.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); strokes[strokes.length - 1].push(p); });
+/* The saved signature is redrawn bold, in dark blue ink on white, so it stays clear in the PDF. */
+function exportSig() {
+  if (!drew || !strokes.length) return "";
+  var r = pad.getBoundingClientRect(), W = 900, k = W / r.width, H = Math.round(r.height * k), c = document.createElement("canvas"); c.width = W; c.height = H;
+  var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H); g.strokeStyle = g.fillStyle = "#0a2472"; g.lineWidth = 8; g.lineCap = g.lineJoin = "round";
+  strokes.forEach(function (s) { g.beginPath(); if (s.length === 1) { g.arc(s[0][0] * k, s[0][1] * k, 4, 0, 7); g.fill(); return; } s.forEach(function (p, i) { if (i) g.lineTo(p[0] * k, p[1] * k); else g.moveTo(p[0] * k, p[1] * k); }); g.stroke(); });
+  return c.toDataURL("image/png");
+}
 ["pointerup", "pointercancel"].forEach(function (t) { pad.addEventListener(t, function () { drawing = false; }); });
 $("#padClear").addEventListener("click", sizePad);
 
@@ -475,7 +483,7 @@ F.addEventListener("submit", async function (ev) {
   var r = { ref: "FSA-" + rid(), at: new Date().toISOString(), version: CFG.RULES_VERSION, hash: await sha(JSON.stringify(RULES) + document.querySelector("#s4").innerText), read: RULES.length,
     yname: val("yname"), sname: val("sname"), rel: val("rel"), mobile: val("mobile"), email: val("email"), child: val("child"), dob: val("dob"), trav: val("trav"), travWho: val("travWho"), bkName: val("bkName"), bkMobile: val("bkMobile"), other: val("other"),
     fit: val("fit"), blood: val("blood"), hospital: val("hospital"), health: val("health"), healthTxt: val("healthTxt"), emName: val("emName"), emPhone: val("emPhone"), ins: val("ins"), insTxt: val("insTxt"), photos: val("photos"), drew: drew };
-  var sig = drew ? pad.toDataURL("image/png") : "";
+  var sig = exportSig();
   var pdf = await makePDF(r, sig), sent = "no", why = "";
   if (CFG.ENDPOINT) {
     try {

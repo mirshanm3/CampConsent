@@ -127,7 +127,7 @@ function pdfHtml_(r, sig, when) {
     '<table style="width:100%;border-collapse:collapse">' + rows.map(function (x) { return '<tr><td style="width:32%;padding:4px 6px;border-bottom:1px solid #ccc;color:#555;vertical-align:top">' + esc_(x[0]) + '</td><td style="padding:4px 6px;border-bottom:1px solid #ccc">' + esc_(x[1]) + '</td></tr>'; }).join('') + '</table>' +
     '<h4 style="margin:14px 0 4px">Confirmed and agreed</h4><ol style="padding-left:18px;margin:0">' + agreed.map(function (a) { return '<li style="margin-bottom:5px">' + esc_(a) + '</li>'; }).join('') + '</ol>' +
     '<h4 style="margin:14px 0 4px">Signature</h4><p style="font-size:16px;margin:0 0 4px;color:#0a2472"><i>' + esc_(r.sname) + '</i> (typed)</p>' +
-    (sig ? '<img src="' + sig + '" style="max-width:240px;border-bottom:1px solid #777">' : '') +
+    (sig ? '<img src="' + sig + '" style="max-width:320px;border-bottom:1px solid #777">' : '') +
     '<table style="width:100%;border:1px solid #444;margin-top:14px;border-collapse:collapse"><tr><td style="padding:8px"><b>FOR FSA USE ONLY</b><br><br>Form received by: ____________________ &nbsp; Date received: ____________<br><br>Health information reviewed by: ____________________<br><br>Follow-up required: &nbsp; [ ] No &nbsp; [ ] Yes, details: ______________________<br><br>Emergency contact verified: &nbsp; [ ] Yes &nbsp; [ ] No<br><br>Notes: ______________________________________________</td></tr></table>' +
     '<p style="color:#555;margin-top:10px">Signed electronically on ' + esc_(when) + '. Reference ' + esc_(r.ref) + '. Camp rules version ' + esc_(r.version) + '. CONFIDENTIAL: participant and health information.</p></body></html>';
 }
