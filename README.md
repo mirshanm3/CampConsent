@@ -4,7 +4,7 @@ Parents scan a QR code, fill in one short form, sign and submit. A signed PDF is
 
 - `index.html` — the form (hosted by GitHub Pages). Everything runs in the parent's browser; nothing is stored on GitHub.
 - `apps-script/Code.gs` — a small Google Apps Script that receives each submission, builds the PDF and sends the two emails.
-- `qr-poster.png`, `qr.png` — the QR code (links to https://mirshanm3.github.io/campconsent/).
+- `qr-poster.png`, `qr.png` — the QR code (links to https://mirshanm3.github.io/CampConsent/).
 
 ## Setup (about 15 minutes, once)
 
@@ -22,7 +22,7 @@ Use a dedicated FSA Google account (the emails are sent from it).
 3. Commit the change.
 
 ### 3. Turn on GitHub Pages
-Repo **Settings > Pages > Build and deployment > Source: Deploy from a branch > `main` / `(root)` > Save.** After a minute the form is live at https://mirshanm3.github.io/campconsent/. (Pages on a private repo needs a paid GitHub plan; a public repo is fine because it holds no personal data.)
+Repo **Settings > Pages > Build and deployment > Source: Deploy from a branch > `main` / `(root)` > Save.** After a minute the form is live at https://mirshanm3.github.io/CampConsent/. (Pages on a private repo needs a paid GitHub plan; a public repo is fine because it holds no personal data.)
 
 ### 4. Test, then print the QR
 Open the page on a phone, submit a test with your own email, and check that FSA's inbox and yours both get the PDF. Then print `qr-poster.png`.
