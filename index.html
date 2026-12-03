@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>FSA Camp Consent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column, a stepped form for parents and a separate register for FSA officials. */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#0f2740; --muted:#566879; --line:#d5dee6;
+  --accent:#0d6f7a; --accent-ink:#ffffff; --accent-wash:#e1f1f2;
+  --warn:#9a5200; --warn-wash:#fff1dc; --bad:#b3261e; --bad-wash:#fde8e6; --ok:#1d6b3a; --ok-wash:#e2f3e8;
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1722; --surface:#12212f; --ink:#e7eff6; --muted:#9db0c1; --line:#27394a;
+    --accent:#52c3cd; --accent-ink:#06222a; --accent-wash:#12323a;
+    --warn:#f2b266; --warn-wash:#3a2a12; --bad:#ff9a92; --bad-wash:#3d1b19; --ok:#7bd49a; --ok-wash:#143222; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1722; --surface:#12212f; --ink:#e7eff6; --muted:#9db0c1; --line:#27394a;
+  --accent:#52c3cd; --accent-ink:#06222a; --accent-wash:#12323a;
+  --warn:#f2b266; --warn-wash:#3a2a12; --bad:#ff9a92; --bad-wash:#3d1b19; --ok:#7bd49a; --ok-wash:#143222; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header.top{padding:28px 0 18px}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:8px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+h2{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--font-display);font-weight:600;font-size:18px;margin:26px 0 8px}
+p{margin:0 0 12px}
+.tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.progress{margin:18px 0 18px}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.bar i{height:5px;border-radius:3px;background:var(--line)}
+.bar i.done{background:var(--accent)}
+.bar i.now{background:var(--ink)}
+.plabel{font-size:13px;color:var(--muted);margin-top:8px;font-weight:500}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 20px}
+.lead{font-size:17px;color:var(--ink)}
+.field{margin:0 0 16px;min-width:0}
+.field label,.legend{display:block;font-weight:600;font-size:14.5px;margin-bottom:4px}
+.req{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.hint{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+input[type=text],input[type=date],input[type=tel],input[type=email],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,.opt:focus-within{outline:3px solid var(--accent);outline-offset:1px}
+.field.bad input,.field.bad textarea{border-color:var(--bad)}
+.err{color:var(--bad);font-size:13.5px;margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr;gap:0 16px}
+@media(min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);cursor:pointer}
+.opt input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--accent)}
+.opt span{min-width:0}
+.opt.bad{border-color:var(--bad)}
+.note{border-radius:8px;padding:12px 14px;margin:0 0 16px;font-size:14.5px}
+.note.info{background:var(--accent-wash)}
+.note.warn{background:var(--warn-wash);color:var(--ink)}
+.note.bad{background:var(--bad-wash)}
+.note.ok{background:var(--ok-wash)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.sec{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;background:var(--surface)}
+.sec summary{cursor:pointer;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;list-style:none}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary .tick{font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.sec.read summary .tick{color:var(--ok)}
+.sec .body{padding:2px 16px 14px;border-top:1px solid var(--line)}
+.body ul{margin:6px 0 10px;padding-left:20px}
+.body li{margin:0 0 5px}
+.body h4{margin:14px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.legal{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 16px 4px;margin:0 0 14px;font-size:14.5px}
+.sum{display:grid;gap:0;margin:0 0 6px}
+.sum div{display:grid;grid-template-columns:minmax(110px,32%) 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.sum dt{color:var(--muted)} .sum dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.sig{font-family:var(--font-display);font-size:20px}
+.ref{font-family:var(--font-display);font-size:30px;font-weight:700;letter-spacing:.04em}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+tr.rowbtn{cursor:pointer} tr.rowbtn:hover{background:var(--accent-wash)}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;margin:0 4px 4px 0}
+.pill.flag{background:var(--warn-wash);color:var(--warn)} .pill.okk{background:var(--ok-wash);color:var(--ok)} .pill.mute{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.tools input{max-width:280px}
+.stat{color:var(--muted);font-size:14px}
+.small{font-size:13.5px;color:var(--muted)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{animation:rise .25s ease-out}@keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* ---- single-page form additions ---- */
+.steps{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin:0 0 12px;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.chip{flex:1 0 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);font-size:12px}
+.chip.done{border-color:var(--accent)} .chip.done b{background:var(--accent);color:var(--accent-ink)}
+.form-card{margin:0 0 16px;scroll-margin-top:70px}
+.form-card h2{display:flex;gap:10px;align-items:center}
+.form-card h2 .n{display:inline-grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px}
+.field.bad textarea,.field.bad select{border-color:var(--bad)}
+select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.cond{border-left:3px solid var(--accent);padding-left:14px;margin:0 0 16px}
+canvas#pad{width:100%;height:120px;background:var(--bg);border:1px dashed var(--muted);border-radius:8px;touch-action:none;display:block}
+.padtools{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.submitbar{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.todo{font-size:14px;color:var(--muted)}
+.rcpt{background:var(--surface)}
+@media print{.noprint,.steps,.submitbar{display:none!important} body{background:#fff;color:#000} .card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="34" height="14" viewBox="0 0 34 14" fill="none" aria-hidden="true"><path d="M1 11c6 0 8-9 16-9s9 9 16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Firaz Skating Academy
+    </div>
+    <h1>Camp consent and rules</h1>
+    <p class="sub">Overseas training camp, 13 to 22 December 2026</p>
+  </header>
+
+  <main id="main">
+  <div id="formView">
+    <section class="card" style="margin-bottom:14px">
+      <p class="lead" style="margin:0 0 8px">One short form, about five minutes. Read the camp rules, answer a few questions, and sign. When you submit, a signed PDF is emailed to you and to FSA.</p>
+      <p class="small" style="margin:0"><b>Each parent or guardian completes their own form</b>, so two parents means two submissions. If you have more than one child on the camp, fill in one form per child.</p>
+      <dl class="sum" style="margin-top:12px">
+        <div><dt>Camp</dt><dd>RARS Elite Performance Camp 2026</dd></div>
+        <div><dt>Venue</dt><dd>VOC Skating Rink, VOC Park, Gopalapuram, Gandhipuram, Coimbatore, Tamil Nadu 641018, India</dd></div>
+        <div><dt>Dates</dt><dd>13 to 22 December 2026</dd></div>
+        <div><dt>Organised by</dt><dd>Firaz Skating Academy (FSA)</dd></div>
+      </dl>
+    </section>
+
+    <nav class="steps noprint" id="steps" aria-label="Progress"></nav>
+
+    <form id="f" novalidate autocomplete="on">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+
+      <!-- 1 -->
+      <section class="card form-card" id="s1"><h2><span class="n">1</span>You and your child</h2>
+        <div class="row2">
+          <div class="field"><label for="yname">Your full name</label><input id="yname" name="yname" type="text" autocomplete="name"></div>
+          <div class="field"><label for="rel">You are the child's</label><select id="rel" name="rel"><option value="">Choose…</option><option>Mother</option><option>Father</option><option>Legal guardian</option></select></div>
+          <div class="field"><label for="mobile">Mobile, with country code</label><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="+960 …"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          <div class="field"><label for="child">Child's full name</label><input id="child" name="child" type="text" autocomplete="off"></div>
+          <div class="field"><label for="dob">Child's date of birth</label><input id="dob" name="dob" type="date"></div>
+        </div>
+        <div class="field" role="radiogroup" aria-label="Are you travelling"><span class="legend">Are you travelling with your child on the camp?</span>
+          <div class="opts"><label class="opt"><input type="radio" name="trav" value="yes"><span>Yes, I am travelling</span></label><label class="opt"><input type="radio" name="trav" value="no"><span>No, another parent or adult is travelling with my child</span></label></div></div>
+        <div class="cond" id="c_trav_no" hidden>
+          <div class="field"><label for="travWho">Who is travelling with your child?</label><input id="travWho" name="travWho" type="text" placeholder="Name and relationship"></div>
+          <p class="small" style="margin:0">As the parent not travelling, you consent to your child taking part in the camp in that adult's care, and agree to stay reachable during the camp.</p>
+        </div>
+        <div class="cond" id="c_trav_yes" hidden>
+          <p class="hint" style="margin-top:0">Your <b>back-up adult</b> takes over responsibility for your child if you are ill, unavailable or must leave the group. They must be on the camp.</p>
+          <div class="row2"><div class="field"><label for="bkName">Back-up adult's name</label><input id="bkName" name="bkName" type="text"></div>
+          <div class="field"><label for="bkMobile">Their mobile</label><input id="bkMobile" name="bkMobile" type="tel" inputmode="tel"></div></div>
+        </div>
+        <div class="field"><label for="other">The child's other parent or guardian <span class="req">optional</span></label><div class="hint">So FSA can match your forms. They fill in their own form.</div><input id="other" name="other" type="text" placeholder="Name, and email if you wish"></div>
+      </section>
+
+      <!-- 2 -->
+      <section class="card form-card" id="s2"><h2><span class="n">2</span>Health and emergencies</h2>
+        <p class="sub" style="margin-bottom:12px">Used only to keep your child safe, and shared only with those who need it to act.</p>
+        <div class="field" role="radiogroup" aria-label="Fit"><span class="legend">Is your child currently fit to take part in all training activities?</span>
+          <div class="opts"><label class="opt"><input type="radio" name="fit" value="yes"><span>Yes, fully fit</span></label><label class="opt"><input type="radio" name="fit" value="restrict"><span>Yes, but with restrictions or recovering from an injury (describe below)</span></label></div></div>
+        <div class="field" role="radiogroup" aria-label="Health"><span class="legend">Does your child have any medical condition, allergy or regular medication we must know about?</span>
+          <div class="opts"><label class="opt"><input type="radio" name="health" value="no"><span>No</span></label><label class="opt"><input type="radio" name="health" value="yes"><span>Yes</span></label></div></div>
+        <div class="cond" id="c_health" hidden><div class="field"><label for="healthTxt">Tell us what, and what to do</label><div class="hint">Conditions; allergies (with the reaction and how severe); medication (name, dose, times, who gives it); recent injuries; activity restrictions; relevant medical or surgical history; dietary needs.</div><textarea id="healthTxt" name="healthTxt" rows="4"></textarea></div></div>
+        <div class="row2">
+          <div class="field"><label for="emName">Emergency contact in the Maldives</label><div class="hint">Someone who is not travelling.</div><input id="emName" name="emName" type="text" placeholder="Name and relationship"></div>
+          <div class="field"><label for="emPhone">Their phone</label><div class="hint">&nbsp;</div><input id="emPhone" name="emPhone" type="tel" inputmode="tel"></div>
+          <div class="field"><label for="blood">Blood group <span class="req">optional</span></label><input id="blood" name="blood" type="text" placeholder="If known"></div>
+          <div class="field"><label for="hospital">Preferred hospital or clinic <span class="req">optional</span></label><input id="hospital" name="hospital" type="text"></div>
+        </div>
+        <div class="field" role="radiogroup" aria-label="Insurance"><span class="legend">Do you hold any insurance for your child beyond Aasandha?</span>
+          <div class="hint">Insurance is not mandatory. FSA takes responsibility for injuries during scheduled training and will help with the cost of treatment for them. FSA does not arrange travel insurance, so other costs, such as repatriation or cancellation, are covered only by cover you hold. Aasandha may not cover your child abroad. Other medical costs (illness, or injuries outside scheduled training) remain the parent's or guardian's responsibility.</div>
+          <div class="opts"><label class="opt"><input type="radio" name="ins" value="none"><span>No, none beyond Aasandha</span></label><label class="opt"><input type="radio" name="ins" value="yes"><span>Yes</span></label></div></div>
+        <div class="cond" id="c_ins" hidden><div class="field"><label for="insTxt">Insurer, policy number and emergency phone</label><input id="insTxt" name="insTxt" type="text"></div></div>
+      </section>
+
+      <!-- 3 -->
+      <section class="card form-card" id="s3"><h2><span class="n">3</span>Read the camp rules</h2>
+        <p class="sub" style="margin-bottom:12px">Open each section. This is a summary of the FSA Child Safety Policy and Codes of Conduct; the full documents are available from FSA on request.</p>
+        <div id="rules"></div>
+        <p class="small" id="readCount"></p>
+        <div class="err" id="rulesErr" role="alert" hidden></div>
+      </section>
+
+      <!-- 4 -->
+      <section class="card form-card" id="s4"><h2><span class="n">4</span>Agree</h2>
+        <div class="field"><label class="opt"><input type="checkbox" name="ackPerm"><span><b>Permission.</b> I give permission for my child to attend and take part in the camp activities organised by Firaz Skating Academy, subject to the camp rules, safety instructions and supervision arrangements. I have disclosed all known medical conditions, allergies, injuries, medication and restrictions that may affect my child's ability to take part safely, and I will tell FSA promptly of any change.</span></label></div>
+        <div class="field"><label class="opt"><input type="checkbox" name="ack1"><span><b>Rules and conduct.</b> I have read the camp rules and agree to follow the Code of Conduct for parents and guardians. I accept the shared responsibility rules (coaches are in charge of my child from sign-in to sign-out; at all other times I or my back-up adult am responsible), the reporting rules and the consequences of breaches. I have read the Children's Code with my child, and my back-up adult has the rules. My child understands that they must follow the instructions of coaches and camp staff, respect other participants and follow the camp safety and conduct rules. I will make sure my child behaves respectfully and with discipline, and I take responsibility for the conduct of those in my care (my child and my back-up adult).</span></label></div>
+        <div class="field"><label class="opt"><input type="checkbox" name="ack2"><span><b>Risks, release and indemnity.</b> I accept the risks of skating and overseas travel (falls, collisions, sprains, fractures, head injuries, illness and travel disruption, even with protective gear and supervision). FSA will take reasonable precautions and provide appropriate supervision but cannot guarantee that injuries will not occur. I have read the release below. My child will wear a helmet at every session. Wrist guards, knee pads and elbow pads are required for beginner and intermediate skaters. If my child is an advanced or elite skater and skates without them with the coach's agreement, I accept that choice and the added risk of injury.</span></label></div>
+        <details class="sec" data-keep><summary><span>Read the release and indemnity</span><span class="tick">Open</span></summary><div class="body"><div class="legal" style="margin-top:10px"><p>To the extent Maldivian law allows, I agree that:</p><ul>
+          <li>FSA will help with the cost of treatment for injuries to my child during scheduled training, as a matter of policy and without admitting legal liability. Apart from that help, FSA and its officials, coaches and volunteers are not liable for injury, loss or damage to my child arising from the ordinary risks of skating and travel.</li>
+          <li>This does not apply to harm caused by negligence, gross negligence, wilful misconduct, or any act of abuse or violence by FSA or its officials, coaches or volunteers, or to any liability the law does not allow to be excluded.</li>
+          <li>I remain responsible for loss or damage caused by my child, as the law provides (including section 44 of the Protection of the Rights of Children Act), and I will compensate FSA or others for loss or damage my child or I cause by breaching the Codes of Conduct.</li>
+          <li>Nothing here prevents me from reporting a concern to the authorities or from seeking legal remedies the law gives me or my child.</li></ul></div></div></details>
+        <div class="field"><label class="opt"><input type="checkbox" name="ack3"><span><b>Emergency treatment.</b> If my child is injured or seriously ill during the camp, I authorise a doctor or hospital to give the emergency treatment they consider necessary to protect my child's life or health, if neither I, my child's other travelling parent, nor the back-up adult can be reached in time. The Camp Lead may take my child to the nearest suitable hospital, accompanied by a parent or named adult where possible. FSA will tell me at once. Coaches give no medicine unless I authorise it in writing.</span></label></div>
+        <div class="field"><label class="opt"><input type="checkbox" name="ack4"><span><b>Personal information.</b> FSA may use and share my child's and my details, including health information, only as needed to run the camp: with the partner organisation, airlines and travel agents, accommodation and venue, insurers, doctors and hospitals, and authorities where the law requires. FSA will keep it secure and delete or return it after the camp unless the law requires otherwise.</span></label></div>
+        <div class="field" role="radiogroup" aria-label="Photos"><span class="legend">Photos and video of my child on FSA's official website and social media</span>
+          <div class="hint">Optional, and not a condition of joining. You can withdraw at any time by writing to FSA. FSA never publishes full name with school, location, room or travel details, and posts no live locations.</div>
+          <div class="opts"><label class="opt"><input type="radio" name="photos" value="all"><span>Yes, group and individual photos</span></label><label class="opt"><input type="radio" name="photos" value="group"><span>Group photos only</span></label><label class="opt"><input type="radio" name="photos" value="none"><span>No photos</span></label></div></div>
+      </section>
+
+      <!-- 5 -->
+      <section class="card form-card" id="s5"><h2><span class="n">5</span>Sign and submit</h2>
+        <p>Type your full name to sign. It has the same effect as signing by hand.</p>
+        <div class="field"><label for="sname">Your full name</label><input id="sname" name="sname" type="text" autocomplete="off"></div>
+        <div class="field"><span class="legend">Draw your signature <span class="req">optional</span></span><canvas id="pad" aria-label="Signature pad"></canvas><div class="padtools"><span class="small">Use your finger or mouse.</span><button type="button" class="btn" id="padClear" style="min-height:36px;padding:4px 14px">Clear</button></div></div>
+        <div class="field"><label class="opt"><input type="checkbox" name="declare"><span>I declare that the information in this form is true and complete, that I have authority to give these consents for my child, and that I have read and understood every part of this form. I will tell FSA at once if anything changes.</span></label></div>
+        <div class="note bad" id="formErr" role="alert" hidden></div>
+      </section>
+
+      <div class="submitbar noprint"><span class="todo" id="todo"></span><button class="btn primary" type="submit" id="go">Sign and submit</button></div>
+    </form>
+  </div>
+
+  <div id="doneView" hidden></div>
+  </main>
+</div>
+
+<script>
+window.FORM_CONFIG = {
+  // 1. Paste the Google Apps Script web app address (ends in /exec) between the quotes:
+  ENDPOINT: "",
+  // 2. Optional: FSA WhatsApp number with country code, digits only (used only if emailing fails):
+  FSA_WHATSAPP: "",
+  // Raise when the rules or agreement wording change:
+  RULES_VERSION: "1.0"
+};
+</script>
+<script>
+/* Camp rules shown to parents. Edit here, then raise RULES_VERSION in config.js and the database (see README). */
+window.RULES = [
+ ["Why these rules exist",
+  '<p>FSA is committed to keeping every child safe on the camp. The best interests of the child come before results, training goals and reputation. FSA does not tolerate abuse, bullying or discrimination by anyone, adult or child.</p>'+
+  '<ul><li>Maldivian law governs FSA\'s policy, codes and these consents, including the Protection of the Rights of Children Act (Act No. 19/2019).</li>'+
+  '<li>Any partner organisation hosting the camp follows the law of the host country and FSA\'s rules. Where the two differ, the stricter rule on child safety applies.</li>'+
+  '<li>Every adult on the camp, parents included, is bound by these rules.</li></ul>'],
+ ["Who is responsible, and when",
+  '<ul><li>FSA, any partner organisation and parents each carry a defined share of responsibility for every child. None of us can hand our share to another, and each of us must act if we see a risk to any child.</li>'+
+  '<li><b>During scheduled training</b> your child is in the coaches\' charge from sign-in to sign-out. You stay reachable at the rink.</li>'+
+  '<li><b>At all other times</b>, including travel, meals, free time, the hotel and nights, you or your named back-up adult are responsible for your child, unless FSA has said in advance that it is leading an activity.</li>'+
+  '<li>A child is released only to their own parent, the named back-up adult, or an adult you have named in writing.</li>'+
+  '<li>If you must leave the group for any period, tell the Camp Lead and hand your child to the back-up adult first.</li>'+
+  '<li>Each family chooses whether one or two parents travel. Every child travels with at least one parent or a named adult guardian.</li></ul>'],
+ ["Supervision and contact",
+  '<ul><li>No adult who is not the child\'s own parent or guardian is ever alone with a child out of view of others. One-to-one coaching happens in the open, with the parent aware.</li>'+
+  '<li>Physical contact is limited to what technique or safety needs. It is explained first, kept brief, never on private areas, and stops if the child is uncomfortable.</li>'+
+  '<li>Changing rooms and toilets: separate arrangements for girls and boys where facilities allow. No phones or cameras. Adults do not enter unnecessarily; a child needing help is helped by their own parent where possible.</li>'+
+  '<li>Each child sleeps in the room of their own parent or guardian. No adult stays alone in a room with another family\'s child. This does not limit a parent with their own child.</li>'+
+  '<li>No adult other than a parent drives or rides alone with a child.</li>'+
+  '<li>No private gifts, favours or secrets between a non-parent adult and a child.</li>'+
+  '<li>Children are never left alone at the rink, hotel, in a vehicle or on an outing.</li></ul>'],
+ ["Training, equipment and health",
+  '<ul><li><b>A helmet is mandatory for every skater at every session.</b> No helmet, no skating. Wrist guards, knee pads and elbow pads are required for beginner and intermediate skaters. Advanced and elite skaters may skate without them where the coach agrees, and their parent accepts that choice and the added risk of injury. The coach may require guards at any time, for example when learning a new skill or on a poor surface. You check the fit of the helmet and any guards before each session.</li>'+
+  '<li>The venue and surface are inspected before each session. A first-aider is present. Sessions stop if conditions become unsafe.</li>'+
+  '<li>You give your child\'s medication. Coaches give none unless you authorise it in writing.</li>'+
+  '<li>A child is never pressed to keep skating when injured, unwell, tired or upset. You are told at once about any significant injury or illness, and it is recorded.</li>'+
+  '<li>No adult may pressure a child about weight, food or body image.</li>'+
+  '<li>FSA takes responsibility for injuries that happen during scheduled training and will help with the cost of treatment for them. FSA does not arrange travel insurance.</li></ul>'],
+ ["Travel, rooms and daily routine",
+  '<ul><li>Headcounts are taken at departure, arrival, the start and end of each session, meals and curfew. An absence is acted on at once.</li>'+
+  '<li>Only approved vehicles and drivers are used. No child travels without a parent or named adult.</li>'+
+  '<li>Outings are approved in advance by the Camp Lead, and a parent attends with the child.</li>'+
+  '<li>No child leaves the group or the accommodation without the parent and the Camp Lead knowing.</li>'+
+  '<li><b>Missing child:</b> whoever notices raises the alarm with the Camp Lead and the child\'s parent at once. The area is searched, local police are called if the child is not found quickly, and Maldivian authorities and the family are informed.</li>'+
+  '<li><b>Serious injury or illness:</b> first aid, emergency services, nearest hospital. A parent or named adult goes with the child.</li></ul>'],
+ ["Photos and online safety",
+  '<ul><li>FSA takes official photos and video only with your written consent, which is optional and can be withdrawn at any time.</li>'+
+  '<li>No images are taken in changing rooms, toilets, during medical care or when a child is distressed.</li>'+
+  '<li>You may photograph your own child. Group photos are for private memories only. Do not post another family\'s child online without that family\'s agreement.</li>'+
+  '<li>No live location, hotel, room or schedule is posted publicly during the camp.</li>'+
+  '<li>No private messaging between a non-parent adult and a child. Group chats include parents and are for logistics only.</li>'+
+  '<li>Images or details that identify a child who is a victim, a suspect or in need of care are never published (Act, section 33).</li></ul>'],
+ ["If you are worried about a child",
+  '<ul><li>Anyone, including a child, may raise a concern. You do not need proof; reasonable belief is enough.</li>'+
+  '<li>Under section 72 of the Act, any person who has reason to believe a child is in need of care and protection must report it to the Child and Family Protection Service or the Maldives Police Service. FSA\'s own steps never delay or replace that report.</li>'+
+  '<li>Tell the Safeguarding Officer (or the deputy) at once. If the concern is about the Safeguarding Officer, tell the deputy and the FSA Chairperson. You may always report directly to the police or the Child and Family Protection Service.</li>'+
+  '<li>If a child is in danger or needs medical care, call local emergency services first.</li>'+
+  '<li>Write down the facts the same day. Do not question the child further, confront the person, or investigate yourself. Never promise a child secrecy.</li>'+
+  '<li>People who report in good faith are protected by law (Act, section 74) and their identity is kept confidential (section 75). FSA will not allow retaliation.</li></ul>'],
+ ["Code of Conduct for parents and guardians",
+  '<h4>You will</h4><ul><li>Supervise your own child outside sessions and keep them with you or a named adult.</li>'+
+  '<li>Sign your child in and out of each session and be reachable at the rink during training.</li>'+
+  '<li>Tell FSA who is travelling, name a back-up adult, and give truthful medical, allergy and welfare information.</li>'+
+  '<li>Follow headcounts, curfew, room, transport and outing rules.</li>'+
+  '<li>Respect the coaches\' authority and training plans. Raise disagreements privately, never in front of children.</li>'+
+  '<li>Encourage effort and good sportsmanship. No shouting, comparing or pressure on any child.</li>'+
+  '<li>Use group chats for logistics only, and politely.</li>'+
+  '<li>Tell the Safeguarding Officer promptly about any concern, including about another adult or child.</li></ul>'+
+  '<h4>You will not</h4><ul><li>Discipline, touch, photograph or privately message another family\'s child.</li>'+
+  '<li>Post another family\'s child\'s image or location details online.</li>'+
+  '<li>Coach from the sidelines or enter the training area unless asked.</li>'+
+  '<li>Leave your child with an adult who is not named on your form.</li>'+
+  '<li>Take your child out of the group without telling the Camp Lead.</li>'+
+  '<li>Drink alcohol, smoke or vape in the presence of children, or while responsible for a child.</li></ul>'],
+ ["Children's Code (read it together with your child)",
+  '<ul><li>I will be kind and respect everyone: my friends, my coaches and other families.</li>'+
+  '<li>I will listen to my coach, always wear my helmet when I skate, and wear my pads when my coach says I must.</li>'+
+  '<li>I will stay with my parent or my group, and tell a grown-up where I am going.</li>'+
+  '<li>I will not tease, hurt or leave out anyone.</li>'+
+  '<li>If something makes me worried, scared or uncomfortable, I will tell my parent, a coach I trust, or the Safeguarding Officer. I will not be in trouble for telling.</li>'+
+  '<li>My body is mine. I can say no to touch I do not like, and I can tell a grown-up.</li>'+
+  '<li>I will not keep secrets that make me feel worried or unsafe.</li>'+
+  '<li>I will look after the rink, the hotel and other people\'s things.</li>'+
+  '<li>I will not go anywhere with an adult who is not my parent or my coach without telling my parent first.</li></ul>'+
+  '<h4>For children aged 10 to 13, as well</h4><ul><li>I will help look after younger children and be a good example.</li>'+
+  '<li>I will use my phone only as my parent allows, and I will not take or share photos of other children without asking.</li>'+
+  '<li>I will not message adults who are not my parent privately, and I will tell my parent if anyone asks me to keep secrets online.</li>'+
+  '<li>I will tell an adult if I see someone being bullied.</li></ul>'],
+ ["If the rules are broken",
+  '<ul><li>The Camp Lead and the Safeguarding Officer decide what happens, and may act at once where safety requires.</li>'+
+  '<li>Steps range from a reminder, to a written warning, to removal from a session or activity, to early return from the camp. This applies to any adult, parents included.</li>'+
+  '<li>Early return is at the family\'s or the individual\'s own cost unless FSA decides otherwise.</li>'+
+  '<li>Serious cases are referred to the authorities. An adult may appeal to the FSA Chairperson; an appeal does not stop an urgent safety step.</li></ul>']
+];
+
+</script>
+<script>
+(function () {
+"use strict";
+var CFG = window.FORM_CONFIG, RULES = window.RULES || [];
+var F = document.getElementById("f"), E = F.elements;
+var CAMP = new Date(2026, 11, 13), DRAFT = "fsa-consent-form-v2";
+var readSet = {}, submitted = false, drew = false;
+function $(s) { return document.querySelector(s); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function val(n) { var e = E[n]; return e && e.value ? String(e.value).trim() : ""; }
+function chk(n) { return !!(E[n] && E[n].checked); }
+function words(s) { return s.split(/\s+/).filter(Boolean).length; }
+function fmt(d) { return new Date(d).toLocaleString([], { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+
+/* ----- rules accordion ----- */
+var rulesEl = $("#rules");
+RULES.forEach(function (r, i) {
+  var d = document.createElement("details"); d.className = "sec"; d.dataset.sec = i;
+  d.innerHTML = '<summary><span>' + (i + 1) + ". " + esc(r[0]) + '</span><span class="tick">Not read yet</span></summary><div class="body">' + r[1] + "</div>";
+  rulesEl.appendChild(d);
+});
+document.addEventListener("toggle", function (ev) {
+  var d = ev.target; if (!d.open || !d.classList || !d.classList.contains("sec")) return;
+  if (d.dataset.sec !== undefined && !readSet[d.dataset.sec]) { readSet[d.dataset.sec] = true; d.classList.add("read"); d.querySelector(".tick").textContent = "Read"; $("#rulesErr").hidden = true; refresh(); save(); }
+}, true);
+
+/* ----- conditional blocks ----- */
+function conds() {
+  $("#c_trav_no").hidden = val("trav") !== "no"; $("#c_trav_yes").hidden = val("trav") !== "yes";
+  $("#c_health").hidden = !(val("health") === "yes" || val("fit") === "restrict"); $("#c_ins").hidden = val("ins") !== "yes";
+}
+
+/* ----- validation ----- */
+function ageOn(dob) { var d = new Date(dob + "T00:00:00"); if (isNaN(d)) return null; var a = CAMP.getFullYear() - d.getFullYear(), m = CAMP.getMonth() - d.getMonth(); if (m < 0 || (m === 0 && CAMP.getDate() < d.getDate())) a--; return a; }
+function check(step) {
+  var e = {}, need = function (n, m) { if (!val(n)) e[n] = m || "This is required."; };
+  if (step === 1) {
+    if (words(val("yname")) < 2) e.yname = "Enter your full name.";
+    need("rel", "Choose one.");
+    if (val("mobile").replace(/\D/g, "").length < 7) e.mobile = "Enter a mobile number with country code.";
+    if (!/^\S+@\S+\.\S+$/.test(val("email"))) e.email = "Enter a valid email.";
+    if (words(val("child")) < 2) e.child = "Enter your child's full name.";
+    var a = val("dob") ? ageOn(val("dob")) : null; if (a === null || a < 3 || a > 18) e.dob = "Enter your child's date of birth.";
+    need("trav", "Choose one.");
+    if (val("trav") === "no") need("travWho", "Tell us who is travelling.");
+    if (val("trav") === "yes") { need("bkName"); if (val("bkMobile").replace(/\D/g, "").length < 7) e.bkMobile = "Enter their mobile."; }
+  }
+  if (step === 2) {
+    need("fit", "Choose one."); need("health", "Choose one."); if (val("health") === "yes" || val("fit") === "restrict") need("healthTxt", "Please give details.");
+    need("emName"); if (val("emPhone").replace(/\D/g, "").length < 7) e.emPhone = "Enter their phone.";
+    need("ins", "Choose one."); if (val("ins") === "yes") need("insTxt", "Please give details.");
+  }
+  if (step === 3) { var n = RULES.length - Object.keys(readSet).length; if (n > 0) e.rules = "Open and read the " + n + " remaining " + (n === 1 ? "section" : "sections") + "."; }
+  if (step === 4) { ["ackPerm", "ack1", "ack2", "ack3", "ack4"].forEach(function (k) { if (!chk(k)) e[k] = "Tick to confirm."; }); need("photos", "Choose one."); }
+  if (step === 5) { if (words(val("sname")) < 2) e.sname = "Type your full name."; if (!chk("declare")) e.declare = "Tick to confirm."; }
+  return e;
+}
+function all() { var e = {}; for (var s = 1; s <= 5; s++) Object.assign(e, check(s)); return e; }
+function clearErr(el) {
+  var f = el.closest(".field"); if (!f) return; f.classList.remove("bad"); var x = f.querySelector(":scope > .err"); if (x) x.remove();
+}
+function showErrors(errs) {
+  document.querySelectorAll(".field.bad").forEach(function (f) { f.classList.remove("bad"); });
+  document.querySelectorAll(".field > .err").forEach(function (x) { x.remove(); });
+  Object.keys(errs).forEach(function (n) {
+    if (n === "rules") { var r = $("#rulesErr"); r.textContent = errs.rules; r.hidden = false; return; }
+    var el = E[n]; el = el && el.length && !el.tagName ? el[0] : el; if (!el) return;
+    var f = el.closest(".field"); if (!f) return; f.classList.add("bad");
+    var d = document.createElement("div"); d.className = "err"; d.setAttribute("role", "alert"); d.textContent = errs[n]; f.appendChild(d);
+  });
+}
+function refresh() {
+  conds();
+  var labels = ["You and your child", "Health", "Rules", "Agree", "Sign"], h = "", done = 0, firstOpen = 0;
+  for (var s = 1; s <= 5; s++) { var ok = Object.keys(check(s)).length === 0; if (ok) done++; else if (!firstOpen) firstOpen = s;
+    h += '<button type="button" class="chip' + (ok ? " done" : "") + '" data-go="s' + s + '"><b>' + (ok ? "✓" : s) + "</b>" + labels[s - 1] + "</button>"; }
+  $("#steps").innerHTML = h;
+  $("#todo").textContent = done === 5 ? "Everything is complete. You can submit." : (5 - done) + " of 5 parts still to complete";
+}
+document.addEventListener("click", function (ev) { var g = ev.target.closest("[data-go]"); if (g) { var t = document.getElementById(g.dataset.go); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+
+/* ----- draft (kept on this device only, cleared on submit) ----- */
+function save() {
+  if (submitted) return;
+  try { var o = {}; Array.prototype.forEach.call(F.elements, function (e) { if (!e.name || e.name === "company") return; if (e.type === "radio") { if (e.checked) o[e.name] = e.value; } else if (e.type === "checkbox") o[e.name] = e.checked; else o[e.name] = e.value; });
+    localStorage.setItem(DRAFT, JSON.stringify({ v: o, r: readSet })); } catch (x) {}
+}
+function restore() {
+  try { var d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (!d) return;
+    Object.keys(d.v).forEach(function (n) { var e = E[n]; if (!e) return; if (e.length && !e.tagName) { Array.prototype.forEach.call(e, function (r) { r.checked = r.value === d.v[n]; }); } else if (e.type === "checkbox") e.checked = !!d.v[n]; else e.value = d.v[n]; });
+    readSet = d.r || {}; Object.keys(readSet).forEach(function (i) { var s = document.querySelector('details[data-sec="' + i + '"]'); if (s) { s.classList.add("read"); s.querySelector(".tick").textContent = "Read"; } }); } catch (x) {}
+}
+F.addEventListener("input", function (ev) { clearErr(ev.target); refresh(); save(); });
+F.addEventListener("change", function (ev) { clearErr(ev.target); refresh(); save(); });
+
+/* ----- signature pad (optional) ----- */
+var pad = $("#pad"), ctx = pad.getContext("2d"), drawing = false;
+function sizePad() { var r = pad.getBoundingClientRect(), s = window.devicePixelRatio || 1; pad.width = Math.round(r.width * s); pad.height = Math.round(r.height * s); ctx.setTransform(s, 0, 0, s, 0, 0); ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = getComputedStyle(document.body).color; drew = false; }
+function pt(e) { var r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+pad.addEventListener("pointerdown", function (e) { drawing = true; pad.setPointerCapture(e.pointerId); var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); drew = true; e.preventDefault(); });
+pad.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); });
+["pointerup", "pointercancel"].forEach(function (t) { pad.addEventListener(t, function () { drawing = false; }); });
+$("#padClear").addEventListener("click", sizePad);
+
+/* ----- build the record ----- */
+function rid() { var a = new Uint8Array(5); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("").toUpperCase().slice(0, 8); }
+async function sha(t) { if (!(window.crypto && crypto.subtle)) return "unavailable-unavailable"; var b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
+var PH = { all: "Yes, group and individual photos", group: "Group photos only", none: "No photos" };
+function summary(r) {
+  return ["FSA OVERSEAS TRAINING CAMP, 13 TO 22 DECEMBER 2026", "Parent / guardian consent. Reference " + r.ref, "Submitted " + fmt(r.at) + " · rules version " + r.version + " · rules hash " + r.hash.slice(0, 12), "",
+    "SIGNED BY: " + r.sname + " (" + r.rel + ")", "Mobile: " + r.mobile + "   Email: " + r.email, "",
+    "CHILD: " + r.child + " (born " + r.dob + ")", r.trav === "yes" ? "Travelling with child: YES. Back-up adult: " + r.bkName + ", " + r.bkMobile : "Travelling with child: NO. Travelling adult: " + r.travWho + " (this parent consents to the child's participation)",
+    "Other parent/guardian: " + (r.other || "not given"), "",
+    "HEALTH: " + (r.health === "yes" ? r.healthTxt : "Nothing to report"), "EMERGENCY CONTACT (Maldives): " + r.emName + ", " + r.emPhone, "INSURANCE beyond Aasandha: " + (r.ins === "yes" ? r.insTxt : "None"), "PHOTOS: " + PH[r.photos], "",
+    "AGREED: camp rules read (" + r.read + " of " + r.read + " sections); parents' code, shared responsibility, reporting and breaches; children's code; risks, release and indemnity; emergency treatment authority; use of personal information; declaration of truth and authority.",
+    "Drawn signature: " + (r.drew ? "yes (in the downloaded copy)" : "no") + "   Typed signature: " + r.sname].join("\n");
+}
+function receiptHTML(r, sig) {
+  var rows = [["Reference", r.ref], ["Submitted", fmt(r.at)], ["Signed by", r.sname + " (" + r.rel + ")"], ["Contact", r.mobile + " · " + r.email], ["Child", r.child + " · born " + r.dob],
+    [r.trav === "yes" ? "Back-up adult" : "Travelling adult", r.trav === "yes" ? r.bkName + ", " + r.bkMobile : r.travWho], ["Health", r.health === "yes" ? r.healthTxt : "Nothing to report"],
+    ["Emergency contact", r.emName + ", " + r.emPhone], ["Insurance beyond Aasandha", r.ins === "yes" ? r.insTxt : "None"], ["Photos", PH[r.photos]]];
+  return '<dl class="sum">' + rows.map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" + (sig ? '<p class="small">Signature</p><img alt="Drawn signature" style="max-width:260px;border-bottom:1px solid #888" src="' + sig + '">' : "");
+}
+function dl(name, text, type) { var b = new Blob([text], { type: type }), u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1500); }
+
+/* ----- submit ----- */
+F.addEventListener("submit", async function (ev) {
+  ev.preventDefault(); if (submitted) return;
+  var errs = all(); showErrors(errs); var keys = Object.keys(errs), fe = $("#formErr");
+  if (keys.length) {
+    fe.textContent = "Please complete the parts marked in red (" + keys.length + " to fix)."; fe.hidden = false;
+    var first = document.querySelector(".field.bad,#rulesErr:not([hidden])"); if (first) first.scrollIntoView({ block: "center", behavior: "smooth" }); return;
+  }
+  fe.hidden = true; if (val("company")) return; // honeypot
+  var go = $("#go"); go.disabled = true; go.textContent = "Submitting…";
+  try {
+  var r = { ref: "FSA-" + rid(), at: new Date().toISOString(), version: CFG.RULES_VERSION, hash: await sha(JSON.stringify(RULES) + document.querySelector("#s4").innerText), read: RULES.length,
+    yname: val("yname"), sname: val("sname"), rel: val("rel"), mobile: val("mobile"), email: val("email"), child: val("child"), dob: val("dob"), trav: val("trav"), travWho: val("travWho"), bkName: val("bkName"), bkMobile: val("bkMobile"), other: val("other"),
+    fit: val("fit"), blood: val("blood"), hospital: val("hospital"), health: val("health"), healthTxt: val("healthTxt"), emName: val("emName"), emPhone: val("emPhone"), ins: val("ins"), insTxt: val("insTxt"), photos: val("photos"), drew: drew };
+  var sig = drew ? pad.toDataURL("image/png") : "";
+  var pdf = await makePDF(r, sig), sent = "no", why = "";
+  if (CFG.ENDPOINT) {
+    try {
+      var ac = new AbortController(), to = setTimeout(function () { ac.abort(); }, 60000);
+      var res = await fetch(CFG.ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ rec: r, sig: sig }), signal: ac.signal });
+      clearTimeout(to);
+      var j = await res.json();
+      if (j && j.ok) sent = "yes"; else { sent = "error"; why = (j && j.error) || ""; }
+    } catch (x) { sent = "unknown"; why = "The connection may have dropped before we heard back."; }
+  } else { why = "This form is not connected to the FSA mailbox yet."; }
+  submitted = true; try { localStorage.removeItem(DRAFT); } catch (x) {}
+  showDone(r, sig, pdf, sent, why);
+  } catch (x) { submitted = false; go.disabled = false; go.textContent = "Sign and submit"; fe.textContent = "Something went wrong. Please try again."; fe.hidden = false; }
+});
+
+var AGREED = [
+  "I give permission for my child to attend and take part in the camp activities organised by Firaz Skating Academy, subject to the camp rules, safety instructions and supervision arrangements. I have disclosed all known medical conditions, allergies, injuries, medication and restrictions that may affect my child's ability to take part safely, and I will tell FSA promptly of any change.",
+  "I have read the camp rules, and agree to follow the Code of Conduct for parents and guardians. I accept the shared responsibility rules (coaches are in charge of my child from sign-in to sign-out; at all other times I or my back-up adult am responsible), the reporting rules and the consequences of breaches. I have read the Children's Code with my child, and my back-up adult has the rules. My child understands that they must follow the instructions of coaches and camp staff, respect other participants and follow the camp safety and conduct rules. I will make sure my child behaves respectfully and with discipline, and I take responsibility for the conduct of those in my care (my child and my back-up adult).",
+  "I accept the risks of skating and overseas travel. FSA will take reasonable precautions and provide appropriate supervision but cannot guarantee that injuries will not occur. I have read the release and indemnity: FSA will help with the cost of treatment for injuries to my child during scheduled training, as a matter of policy and without admitting legal liability; apart from that help, FSA and its officials, coaches and volunteers are not liable for injury, loss or damage arising from the ordinary risks of skating and travel, to the extent Maldivian law allows. This does not apply to negligence, gross negligence, wilful misconduct or abuse, or to liability the law does not allow to be excluded. I remain responsible for loss or damage caused by my child as the law provides (including section 44 of the Protection of the Rights of Children Act). Nothing prevents me from reporting a concern to the authorities. My child will wear a helmet at every session. Wrist guards, knee pads and elbow pads are required for beginner and intermediate skaters. If my child is an advanced or elite skater and skates without them with the coach's agreement, I accept that choice and the added risk of injury.",
+  "I authorise a doctor or hospital to give emergency treatment necessary to protect my child's life or health if neither I, my child's other travelling parent nor the back-up adult can be reached in time, and the Camp Lead to take my child to the nearest suitable hospital, accompanied by a parent or named adult where possible. Coaches give no medicine unless I authorise it in writing.",
+  "I agree that FSA may use and share my child's and my details, including health information, only as needed to run the camp (partner organisation, airlines and travel agents, accommodation and venue, insurers, doctors and hospitals, and authorities where the law requires), and that FSA will keep it secure and delete or return it after the camp unless the law requires otherwise.",
+  "I declare that the information in this form is true and complete, that I have authority to give these consents for my child, and that I have read and understood every part of this form. I will tell FSA at once if anything changes."
+];
+
+/* ----- PDF made in the browser: the page is drawn on a canvas and embedded as an image, so any script (including Thaana) prints correctly ----- */
+function loadImg(src) { return new Promise(function (ok) { if (!src) return ok(null); var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; }); }
+async function makePDF(r, sig) {
+  var W = 1240, H = 1754, M = 90, FONT = '"Noto Sans","Segoe UI",Arial,"Helvetica Neue",sans-serif', pages = [], cv, c, y, sigImg = await loadImg(sig);
+  function newPage() { cv = document.createElement("canvas"); cv.width = W; cv.height = H; c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); c.fillStyle = "#111"; c.textBaseline = "alphabetic"; y = M; pages.push(cv); }
+  function wrap(t, font, maxW) {
+    c.font = font; var out = [];
+    String(t).split("\n").forEach(function (para) {
+      var cur = "";
+      para.split(" ").forEach(function (w) {
+        var test = cur ? cur + " " + w : w;
+        if (c.measureText(test).width <= maxW) { cur = test; return; }
+        if (cur) out.push(cur);
+        while (c.measureText(w).width > maxW) { var k = w.length; while (k > 1 && c.measureText(w.slice(0, k)).width > maxW) k--; out.push(w.slice(0, k)); w = w.slice(k); }
+        cur = w;
+      });
+      out.push(cur);
+    });
+    return out;
+  }
+  function text(t, size, o) {
+    o = o || {}; var font = (o.style || "") + " " + (o.bold ? "bold " : "") + size + "px " + FONT, x = o.x || M, mw = (o.w || (W - 2 * M)), lh = Math.round(size * 1.45), ls = wrap(t, font, mw);
+    ls.forEach(function (l) { if (y + lh > H - M - 40) { newPage(); } c.font = font; c.fillStyle = o.color || "#111"; c.fillText(l, x, y + size); y += lh; });
+    y += (o.after || 0);
+  }
+  function row(k, v) {
+    var f1 = "26px " + FONT, f2 = "28px " + FONT, a = wrap(k, f1, 330), b = wrap(v, f2, W - 2 * M - 360), n = Math.max(a.length, b.length), lh = 40;
+    if (y + n * lh + 16 > H - M - 40) newPage();
+    for (var i = 0; i < n; i++) { if (a[i]) { c.font = f1; c.fillStyle = "#666"; c.fillText(a[i], M, y + 28 + i * lh); } if (b[i]) { c.font = f2; c.fillStyle = "#111"; c.fillText(b[i], M + 360, y + 28 + i * lh); } }
+    y += n * lh + 8; c.strokeStyle = "#ccc"; c.lineWidth = 1; c.beginPath(); c.moveTo(M, y); c.lineTo(W - M, y); c.stroke(); y += 8;
+  }
+  newPage();
+  text("Firaz Skating Academy", 46, { bold: true, after: 4 });
+  text("Camp participant information and parent / guardian consent", 30, { color: "#444", after: 10 });
+  row("Camp", "RARS Elite Performance Camp 2026"); row("Venue", "VOC Skating Rink, VOC Park, Gopalapuram, Gandhipuram, Coimbatore, Tamil Nadu 641018, India"); row("Dates", "13 to 22 December 2026"); row("Organised by", "Firaz Skating Academy (FSA)");
+  y += 12; text("Consent details", 32, { bold: true, after: 6 });
+  var rows = [["Reference", r.ref], ["Signed", fmt(r.at)], ["Signed by", r.sname + " (" + r.rel + ")"], ["Contact", r.mobile + " · " + r.email], ["Child", r.child + ", born " + r.dob],
+    ["Travelling with child", r.trav === "yes" ? "Yes" : "No. Travelling adult: " + r.travWho],
+    [r.trav === "yes" ? "Back-up adult" : "Parent consent", r.trav === "yes" ? r.bkName + ", " + r.bkMobile : "This parent consents to the child taking part in the care of the adult named above"],
+    ["Other parent / guardian", r.other || "Not given"], ["Fit for all training", r.fit === "yes" ? "Yes, fully fit" : "With restrictions or recovering (see below)"], ["Health", (r.health === "yes" || r.fit === "restrict") ? r.healthTxt : "Nothing to report"], ["Blood group", r.blood || "Not given"], ["Preferred hospital / clinic", r.hospital || "Not given"], ["Emergency contact (Maldives)", r.emName + ", " + r.emPhone],
+    ["Insurance beyond Aasandha", r.ins === "yes" ? r.insTxt : "None"], ["Photos on FSA channels", PH[r.photos]]];
+  rows.forEach(function (x) { row(x[0], x[1]); });
+  y += 14; if (y + 300 > H - M - 40) newPage(); text("Confirmed and agreed", 32, { bold: true, after: 6 });
+  AGREED.forEach(function (t, i) { text((i + 1) + ".  " + t, 25, { x: M, after: 8 }); });
+  y += 10; if (y + 330 > H - M - 40) newPage(); text("Signature", 32, { bold: true, after: 6 });
+  text(r.sname + "  (typed)", 38, { style: "italic", after: 6 });
+  if (sigImg) { var sw = 360, sh = Math.round(sigImg.height * sw / sigImg.width); if (y + sh + 120 > H - M - 40) newPage(); c.fillStyle = "#fff"; c.drawImage(sigImg, M, y, sw, sh); c.strokeStyle = "#777"; c.beginPath(); c.moveTo(M, y + sh + 4); c.lineTo(M + sw, y + sh + 4); c.stroke(); y += sh + 20; }
+  y += 16; if (y + 420 > H - M - 40) newPage();
+  c.strokeStyle = "#444"; c.lineWidth = 2; var bx = M, bw = W - 2 * M, bh = 360; c.strokeRect(bx, y, bw, bh);
+  c.font = "bold 26px " + FONT; c.fillStyle = "#111"; c.fillText("FOR FSA USE ONLY", bx + 20, y + 40);
+  c.font = "24px " + FONT; c.fillStyle = "#333";
+  ["Form received by: ______________________   Date received: ______________", "Health information reviewed by: ______________________", "Follow-up required:   [ ] No    [ ] Yes, details: ____________________________", "Emergency contact verified:   [ ] Yes    [ ] No", "Notes: ____________________________________________________________"].forEach(function (l, i) { c.fillText(l, bx + 20, y + 100 + i * 52); });
+  y += bh + 24;
+  text("Signed electronically on " + fmt(r.at) + ". Reference " + r.ref + ". Camp rules version " + r.version + ".", 24, { color: "#555" });
+  pages.forEach(function (p, i) { var g = p.getContext("2d"); g.font = "22px " + FONT; g.fillStyle = "#777"; g.fillText(r.ref + "  ·  page " + (i + 1) + " of " + pages.length + "  ·  CONFIDENTIAL: participant and health information", M, H - 50); });
+  var jp = pages.map(function (p) { var d = atob(p.toDataURL("image/jpeg", 0.88).split(",")[1]), u = new Uint8Array(d.length); for (var i = 0; i < d.length; i++) u[i] = d.charCodeAt(i); return u; });
+  var blob = new Blob([buildPDF(jp, W, H)], { type: "application/pdf" });
+  return { blob: blob, name: "FSA-camp-consent-" + r.ref + ".pdf", pages: pages.length };
+}
+function buildPDF(jp, w, h) {
+  var enc = new TextEncoder(), parts = [], off = [], len = 0, PW = 595.28, PH2 = 841.89;
+  function add(x) { var b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); len += b.length; }
+  function obj(n, fn) { off[n] = len; add(n + " 0 obj\n"); fn(); add("endobj\n"); }
+  var n = jp.length, kids = []; for (var i = 0; i < n; i++) kids.push((3 + 3 * i) + " 0 R");
+  add("%PDF-1.4\n");
+  obj(1, function () { add("<< /Type /Catalog /Pages 2 0 R >>\n"); });
+  obj(2, function () { add("<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>\n"); });
+  jp.forEach(function (u, i) {
+    var pg = 3 + 3 * i, ct = pg + 1, im = pg + 2, cs = "q " + PW + " 0 0 " + PH2 + " 0 0 cm /Im0 Do Q";
+    obj(pg, function () { add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PW + " " + PH2 + "] /Resources << /XObject << /Im0 " + im + " 0 R >> >> /Contents " + ct + " 0 R >>\n"); });
+    obj(ct, function () { add("<< /Length " + cs.length + " >>\nstream\n" + cs + "\nendstream\n"); });
+    obj(im, function () { add("<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + u.length + " >>\nstream\n"); add(u); add("\nendstream\n"); });
+  });
+  var total = 3 + 3 * n, xr = len;
+  add("xref\n0 " + total + "\n0000000000 65535 f \n");
+  for (var k = 1; k < total; k++) add(("0000000000" + off[k]).slice(-10) + " 00000 n \n");
+  add("trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xr + "\n%%EOF\n");
+  var out = new Uint8Array(len), p = 0; parts.forEach(function (b) { out.set(b, p); p += b.length; }); return out;
+}
+
+/* ----- sharing: phone share sheet (WhatsApp), download, or open WhatsApp ----- */
+async function saveFile(pdf) {
+  try { if (window.claude && claude.use) { var d = await claude.use("downloads"); if (d) { await d.save({ filename: pdf.name, data: pdf.blob }); return; } } } catch (x) {}
+  var u = URL.createObjectURL(pdf.blob), a = document.createElement("a"); a.href = u; a.download = pdf.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+}
+function showDone(r, sig, pdf, sent, why) {
+  var file = null; try { file = new File([pdf.blob], pdf.name, { type: "application/pdf" }); } catch (x) {}
+  var canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })), ok = sent === "yes";
+  var num = (CFG.FSA_WHATSAPP || "").replace(/\D/g, ""), msg = "Camp consent form for " + r.child + ", reference " + r.ref + ". Signed PDF attached.";
+  var wa = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+  var h = '<section class="card">';
+  if (ok) h += '<div class="note ok"><b>Submitted.</b> FSA has received your consent for ' + esc(r.child) + ". A signed PDF has been emailed to <b>" + esc(r.email) + "</b>. Check your junk folder if you do not see it.</div>";
+  else h += '<div class="note warn"><b>Your PDF is ready, but we could not confirm that FSA received it.</b> ' + esc(why || "") + " Please send the PDF to FSA on WhatsApp now.</div>";
+  h += "<h2>Reference " + esc(r.ref) + '</h2><div class="rcpt">' + receiptHTML(r, sig) + "</div>";
+  if (!ok) h += '<h3 class="noprint">Send it to FSA</h3><ol class="noprint">' +
+    (canShare ? "<li>Tap <b>Send on WhatsApp</b>, choose WhatsApp, then choose the FSA contact or group.</li>" : "<li>Tap <b>Download PDF</b>.</li><li>Tap <b>Open WhatsApp</b>, then attach the PDF you just downloaded (the paperclip) and send.</li>") + "</ol>";
+  h += '<div class="nav noprint">' +
+    (!ok && canShare ? '<button class="btn primary" id="shr">Send on WhatsApp</button>' : "") +
+    '<button class="btn' + (ok || canShare ? "" : " primary") + '" id="dlp">Download PDF</button>' +
+    (!ok && !canShare ? '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">Open WhatsApp</a>' : "") + "</div>" +
+    '<p class="small noprint" style="margin-top:14px">The other parent or guardian needs to complete their own form.</p><div class="nav noprint"><button class="btn" id="again">Fill in a form for another child</button></div></section>';
+  $("#formView").hidden = true; var d = $("#doneView"); d.innerHTML = h; d.hidden = false; window.scrollTo(0, 0);
+  $("#dlp").onclick = function () { saveFile(pdf); };
+  if ($("#shr")) $("#shr").onclick = function () { navigator.share({ files: [file], title: "Camp consent " + r.child, text: msg }).catch(function () {}); };
+  $("#again").onclick = function () {
+    ["child", "dob", "healthTxt", "insTxt", "sname", "bkName", "bkMobile", "travWho"].forEach(function (n) { E[n].value = ""; });
+    Array.prototype.forEach.call(E.health, function (x) { x.checked = false; }); Array.prototype.forEach.call(E.fit, function (x) { x.checked = false; }); E.declare.checked = false; sizePad();
+    submitted = false; $("#go").disabled = false; $("#go").textContent = "Sign and submit"; $("#doneView").hidden = true; $("#formView").hidden = false; refresh(); window.scrollTo(0, 0);
+  };
+}
+
+restore(); conds(); refresh(); sizePad();
+window.addEventListener("resize", function () { if (!drew) sizePad(); });
+})();
+</script>
+</body>
+</html>
